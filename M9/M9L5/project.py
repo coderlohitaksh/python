@@ -84,4 +84,4 @@ time.sleep(2)
 print(Fore.LIGHTGREEN_EX + f"The number of possibilities to close {num2} brackets is {count_paren(num2)}.")
 time.sleep(2)
 
-title("(●'◡'●) == 0-+= The End =-+0 == (●'◡'●)")
+title("(●'◡'●) == 0+-= The End =-+0 == (●'◡'●)")
