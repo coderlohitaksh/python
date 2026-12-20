@@ -28,7 +28,9 @@ def hanoi(n):
 title("Tower of Hanoi")
 
 num1 = int(input(Fore.LIGHTMAGENTA_EX + "\nEnter a number to be in hanoi : "))
+time.sleep(1)
 num2 = int(input(Fore.LIGHTMAGENTA_EX + "Enter another number to be in hanoi : "))
+time.sleep(1)
 
 input(
     Fore.LIGHTYELLOW_EX + 
@@ -36,10 +38,15 @@ input(
 time.sleep(2)
 
 print(Fore.LIGHTGREEN_EX  + f"\nThe hanoi number of {num1} is {hanoi(num1)}.")
+time.sleep(0.5)
 print(Fore.LIGHTGREEN_EX  + f"The hanoi number of {num2} is {hanoi(num2)}.")
+time.sleep(0.5)
 
 n = int(input(Fore.LIGHTMAGENTA_EX + "\nEnter a number of disks you like : "))
+time.sleep(1)
 guess = int(input(Fore.LIGHTMAGENTA_EX + f"\nWhat do you think will be the hanoi number of {n}? : "))
+time.sleep(0.5)
 print(Fore.LIGHTGREEN_EX + f"\nThe hanoi number of {n} is {hanoi(n)}. Your guess is {guess}.")
+time.sleep(1)
 
 title("(●'◡'●) == 0+-= The End =-+0 == (●'◡'●)")
