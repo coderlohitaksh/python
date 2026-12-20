@@ -20,7 +20,7 @@ def section(text):
     print(Fore.YELLOW + "─" * 52)
     time.sleep(0.5)
 
-title("")
+title("Keypad Word Generator")
 
 
 

@@ -27,6 +27,6 @@ input(
     "\nPress Enter to learn how Python uses recursive branching to count all possible paths through a grid when movement is allowed only to the right or down, showing how the recursion tree grows quickly...... ")
 time.sleep(2)
 
-
+print(Fore.LIGHTGREEN_EX  + f"")
 
 title("(●'◡'●) == 0+-= The End =-+0 == (●'◡'●)")
