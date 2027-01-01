@@ -1,17 +1,34 @@
 import time
 from colorama import Fore, Style, init
+import winsound
+import sys
 
 init(autoreset=True)
 
 def bits(n, width=8):
     return format(n & ((1 << width) - 1), f"0{width}b")
 
-def title(text):
+def play_melody(notes):
+    if winsound:
+        for freq, dur in notes:
+            if freq == 0:
+                time.sleep(dur / 1000)
+            else:
+                winsound.Beep(freq, dur)
+    else:
+        sys.stdout.write('\a')
+        sys.stdout.flush() 
+
+def title(text, is_end=False):
+    if not is_end:
+        play_melody([(523, 100), (659, 100), (784, 100), (1047, 220)])
     print(Fore.CYAN + Style.BRIGHT + "╔" + "═" * 50 + "╗")
     time.sleep(0.5)
     print(Fore.CYAN + Style.BRIGHT + f"║{text.center(50)}║")
     time.sleep(0.5)
     print(Fore.CYAN + Style.BRIGHT + "╚" + "═" * 50 + "╝")
+    if is_end:
+        play_melody([(784, 120), (659, 120), (523, 120), (659, 120), (1047, 350)])
     time.sleep(1)
 
 def section(text):
@@ -20,15 +37,33 @@ def section(text):
     print(Fore.YELLOW + "─" * 52)
     time.sleep(0.5)
 
-title("")
+def get_array(prompt):
+    while True:
+        try:
+            raw = input(prompt).strip()
+            if not raw:
+                raise ValueError("Empty input")
+            nums = list(map(float, raw.split()))
+            play_melody([(988, 90), (1319, 180)])
+            return nums
+        except ValueError:
+            play_melody([(311, 180), (294, 180), (277, 180), (262, 350)])
+            print(Fore.RED + Style.BRIGHT + "Invalid input! Please enter numbers (integers or decimals) separated by spaces.")
 
-num1 = (int, input(Fore.LIGHTMAGENTA_EX + f"\n "))
-time.sleep(0.5)
+title("Array Reverse")
+time.sleep(1.5)
+
+nums_1 = get_array(f"{Fore.LIGHTGREEN_EX}\n: ")
+time.sleep(1.5) 
+
+print(Fore.LIGHTGREEN_EX + "The First Part ")
+play_melody([(311, 180), (294, 180), (277, 180), (262, 350)])
 
 input(
     Fore.LIGHTYELLOW_EX + 
-    "\nPress Enter to learn how Python...... ")
+    "\nPress Enter to learn how Python ...... ")
+play_melody([(587, 90), (740, 90), (880, 160)])
 time.sleep(2)
 
 time.sleep(1)
-title("(●'◡'●) == 0+-= The End =-+0 == (●'◡'●)")
+title("(●'◡'●) == 0+-= The End =-+0 == (●'◡'●)", is_end = True) 
